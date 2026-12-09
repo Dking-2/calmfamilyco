@@ -171,3 +171,9 @@ article h1{font-size:2.3rem; margin:0 0 10px}
 .index-links ul{padding-left:1.2em}
 .index-links li{margin:0 0 8px}
 .more-links{font-size:.9rem; margin:12px 0 0}
+
+/* ---------- Tools we recommend: TalkingParents affiliate (2026-12-09) ---------- */
+.tools{margin-top:40px; text-align:left; background:var(--mist); border-radius:18px; padding:18px 20px}
+.tools h2{font-size:1.2rem; margin:0 0 8px}
+.tools p{margin:0 0 6px; font-size:.96rem}
+.affiliate-note{font-size:.82rem; color:var(--muted); margin:0}
