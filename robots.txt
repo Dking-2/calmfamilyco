@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dking-2.github.io/calmfamilyco/sitemap.xml
