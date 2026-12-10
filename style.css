@@ -177,3 +177,6 @@ article h1{font-size:2.3rem; margin:0 0 10px}
 .tools h2{font-size:1.2rem; margin:0 0 8px}
 .tools p{margin:0 0 6px; font-size:.96rem}
 .affiliate-note{font-size:.82rem; color:var(--muted); margin:0}
+
+.kit-list{list-style:none;padding:0;margin:.75rem 0 0;text-align:left}
+.kit-list li{margin:.5rem 0;line-height:1.45}
