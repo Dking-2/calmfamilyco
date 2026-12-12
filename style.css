@@ -180,3 +180,10 @@ article h1{font-size:2.3rem; margin:0 0 10px}
 
 .kit-list{list-style:none;padding:0;margin:.75rem 0 0;text-align:left}
 .kit-list li{margin:.5rem 0;line-height:1.45}
+
+/* ---------- Amazon Associates picks (2026-12-11) ---------- */
+.amz-picks{margin:32px 0; text-align:left; background:var(--mist); border-radius:18px; padding:18px 20px}
+.amz-picks h2{font-size:1.2rem; margin:0 0 8px}
+.amz-picks p{margin:0 0 8px; font-size:.96rem}
+.amz-picks ul{margin:0 0 10px; padding-left:20px; font-size:.96rem}
+.amz-picks li{margin:0 0 6px}
