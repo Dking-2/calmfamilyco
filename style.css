@@ -187,3 +187,13 @@ article h1{font-size:2.3rem; margin:0 0 10px}
 .amz-picks p{margin:0 0 8px; font-size:.96rem}
 .amz-picks ul{margin:0 0 10px; padding-left:20px; font-size:.96rem}
 .amz-picks li{margin:0 0 6px}
+
+/* ---------- Follower-first social follow bar (2026-12-17) ---------- */
+.follow-box{margin:28px 0; text-align:left; background:var(--mist); border-radius:18px; padding:18px 20px}
+.follow-box h2{font-size:1.25rem; margin:0 0 6px}
+.follow-box p{margin:0 0 12px; font-size:.96rem}
+.follow-links{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px}
+.follow-links a{display:inline-block; background:#fff; color:inherit; text-decoration:none; font-weight:800; font-size:.92rem; padding:8px 14px; border-radius:999px; box-shadow:0 2px 8px rgba(35,57,61,.08)}
+.follow-links a:hover{opacity:.88}
+.follow-box .starter-pack-note{margin:0; font-size:.88rem; color:var(--muted)}
+.follow-box .starter-pack-note a{font-weight:700}
