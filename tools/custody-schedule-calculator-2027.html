@@ -95,6 +95,7 @@
   <p class="no-print"><button type="button" class="linkish" id="link">Copy a link to this schedule</button></p>
   <div class="tool-actions no-print">
     <button type="button" class="btn secondary" id="copy">Copy summary</button>
+    <button type="button" class="btn primary" id="ics">Download 2027 .ics (Google / Apple)</button>
     <button type="button" class="btn secondary" id="print">Print</button>
     <a class="btn secondary" id="pin" target="_blank" rel="noopener" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Fdking-2.github.io%2Fcalmfamilyco%2Ftools%2Fcustody-schedule-calculator-2027.html&amp;media=https%3A%2F%2Fdking-2.github.io%2Fcalmfamilyco%2Ftools%2Fcovers%2Fcustody-schedule-calculator-2027.png&amp;description=Free%202027%20custody%20schedule%20calculator%3A%20count%20overnights%2C%20percentages%20and%20exchanges%20for%202-2-3%2C%20alternating%20weeks%2C%2080%2F20%20or%20your%20own%20pattern.%20Printable%20calendar%20included.">Save to Pinterest</a>
   </div>
@@ -147,7 +148,7 @@
 
   <nav class="related no-print" aria-labelledby="rel-h"><h2 id="rel-h">Keep going</h2><ul><li><a href="../articles/co-parenting-calendar-2027-guide.html">2027 Co-Parenting Calendar: how to set up next year's schedule</a></li><li><a href="../articles/2-2-3-custody-schedule-2027.html">2-2-3 custody schedule for 2027</a></li><li><a href="../articles/2-2-5-5-custody-schedule-2027.html">2-2-5-5 custody schedule for 2027</a></li>
     <li><a href="../articles/every-other-weekend-custody-schedule-2027.html">Every other weekend custody schedule for 2027 (80/20 &amp; 70/30)</a></li>
-    <li><a href="custody-schedule-quiz.html">Not sure which fits? Take the 4-question 2027 Schedule Quiz</a></li><li><a href="../articles/alternating-weeks-custody-schedule-2027.html">Alternating weeks custody schedule for 2027</a></li><li><a href="../articles/coparenting-holiday-schedule.html">Co-parenting holidays: how to split Christmas and school breaks</a></li><li><a href="../articles/how-to-write-a-parenting-plan.html">How to write a parenting plan</a></li><li><a href="shared-expense-calculator.html">Shared kid expense calculator</a></li><li><a href="calm-reply-builder.html">Calm co-parent text reply builder</a></li></ul></nav>
+    <li><a href="custody-schedule-quiz.html">Not sure which fits? Take the 4-question 2027 Schedule Quiz</a></li><li><a href="../articles/alternating-weeks-custody-schedule-2027.html">Alternating weeks custody schedule for 2027</a></li><li><a href="holiday-schedule-planner-2027.html">2027–2028 Holiday Custody Schedule Planner (+ .ics export)</a></li><li><a href="../articles/coparenting-holiday-schedule.html">Co-parenting holidays: how to split Christmas and school breaks</a></li><li><a href="../articles/how-to-write-a-parenting-plan.html">How to write a parenting plan</a></li><li><a href="shared-expense-calculator.html">Shared kid expense calculator</a></li><li><a href="calm-reply-builder.html">Calm co-parent text reply builder</a></li></ul></nav>
 
   <p class="disclaimer">Organizing tools only. Not legal, medical or financial advice.</p>
 
@@ -226,6 +227,20 @@
   $("nights").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var p=shown().split(""),i=+b.dataset.i;p[i]=p[i]==="A"?"B":"A";custom=p.join("");$("first").value="A";sel.value="own";touched();});
   $("copy").addEventListener("click",function(){var s=render();copy("2027 custody schedule: "+$("res-name").textContent+"\nParent A: "+s.A+" overnights ("+s.pctA.toFixed(1)+"%)\nParent B: "+s.B+" overnights ("+s.pctB.toFixed(1)+"%)\nExchanges: "+s.exchanges+"\nMade with https://dking-2.github.io/calmfamilyco/tools/custody-schedule-calculator-2027.html","Summary copied.");});
   $("link").addEventListener("click",function(){copy(location.href.split("#")[0]+"#"+hash(),"Link copied. Anyone with it can see this pattern, so share it with care.");});
+  function isoDay(off){var d=new Date(Date.UTC(2027,0,1+off));return d.toISOString().slice(0,10).replace(/-/g,"");}
+  $("ics").addEventListener("click",function(){
+    var start=startIso(),blocks=[vac("va","na","A"),vac("vb","nb","B")].filter(Boolean),hol=holSel.map(function(s){return s.value;}).join("");
+    var n=C.build({nights:pattern(),start:start,first:$("first").value,blocks:blocks,holidays:hol});
+    var stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+    var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Calm Family Company//2027 Custody Schedule Calculator//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:2027 Custody Schedule ("+$("res-name").textContent+")"];
+    for(var i=0;i<n.length;){var w=n[i],j=i+1;while(j<n.length&&n[j]===w)j++;lines.push("BEGIN:VEVENT","UID:cfc-2027-"+i+"-"+w+"@calmfamilyco","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+isoDay(i),"DTEND;VALUE=DATE:"+isoDay(j),"SUMMARY:Parent "+w+" ("+(j-i)+" "+(j-i===1?"night":"nights")+")","DESCRIPTION:Generated with Calm Family Company 2027 Custody Schedule Calculator (https://dking-2.github.io/calmfamilyco/tools/custody-schedule-calculator-2027.html)","END:VEVENT");i=j;}
+    lines.push("END:VCALENDAR");
+    var blob=new Blob([lines.join("\r\n")+"\r\n"],{type:"text/calendar;charset=utf-8"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="calm-family-custody-2027.ics";
+    document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+    if(window.cfCount)window.cfCount("tool-custody-ics");
+    $("status").textContent="Downloaded calm-family-custody-2027.ics — import into Google Calendar or open on iPhone/Mac.";
+  });
   $("print").addEventListener("click",function(){if(window.cfCount)window.cfCount("tool-custody-print");window.print();});
   restore();render();
 })();
