@@ -287,6 +287,13 @@ body.has-kit-bar{padding-bottom:84px}
   .site-header nav a{font-size:.88rem}
   .site-header a{font-size:1rem; line-height:1.2}
 }
+
+/* ---------- For professionals ---------- */
+.pro-share h2{margin-top:0}
+.pro-share pre{white-space:pre-wrap; overflow-wrap:anywhere; background:var(--mist); border-radius:10px; padding:12px 14px; margin:0 0 16px; font-size:.9rem; line-height:1.5; user-select:all}
+.article-body h4{font-size:1.04rem; margin:20px 0 8px; color:var(--teal-dark)}
+.article-page article > .kit-feature{margin-top:30px}
+
 @media print{
   .no-print,.site-header,.site-footer,.kit-bar,.kit-cta,.follow-box,.crumbs,.article-kicker,.tool-intro{display:none!important}
   .print-only{display:block}

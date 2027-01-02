@@ -40,6 +40,10 @@
 - [Every Other Weekend Custody Schedule for 2027 (80/20, 85/15 & 70/30)](https://dking-2.github.io/calmfamilyco/articles/every-other-weekend-custody-schedule-2027.html) — Exact 2027 overnight counts for every other weekend custody schedules: Friday-to-Monday (80/20, 287/78 nights), Friday-to-Sunday (85/15, 313/52 nights), and 70/30 with a midweek overnight.
 - [Best Co-Parenting Apps for 2027: TalkingParents vs OurFamilyWizard vs AppClose](https://dking-2.github.io/calmfamilyco/articles/best-coparenting-apps-2027.html) — Honest 2027 comparison of TalkingParents, OurFamilyWizard, AppClose, and 2houses — free tiers, unalterable records, shared calendars, expenses, and what no app replaces.
 
+## For professionals
+
+- [Free Co-Parenting Handouts for Mediators and Family Law Professionals](https://dking-2.github.io/calmfamilyco/for-professionals/) — Free co-parenting handouts for mediators and family law professionals: shareable custody schedule tools, parenting plan worksheets and practical guides for clients.
+
 ## Stay updated
 
 - [RSS feed](https://dking-2.github.io/calmfamilyco/feed.xml)
